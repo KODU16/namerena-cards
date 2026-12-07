@@ -30,3 +30,7 @@
 ## 字体
 
 不打包字体，直接使用系统字体栈（Microsoft YaHei / Consolas 等），与 tswn 展示页一致。
+
+## 每日老婆图库
+
+图片、名字和评价来自用户提供的「名竞强号拟人计划」：https://shenjack.top:10008/d/406-ming-jing-qiang-hao-ni-ren-ji-hua/ 。逐图出处保存在 data/daily-wife.json。图片转换为站内 WebP 随 Cards 发布，浏览器不请求原图外链。英雄条目复用本项目已有立绘及 heroes.js 的描述。

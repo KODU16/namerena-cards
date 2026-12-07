@@ -1829,3 +1829,26 @@ body[data-screen="arena"] .fortune-launch { display:none; }
 .hand .hcard.hcard--illustrated:not(.card-flying):not(.is-playing):not(.is-discarding):hover:not(:disabled),.hand .hcard.hcard--illustrated:focus-visible{transform:translateY(-14px) rotate(0);z-index:8}
 .hcard.hcard--illustrated .hcard__art img{object-fit:contain;object-position:center}
 @media(max-width:620px){.hand:has(.hcard--illustrated){padding:30px 18px 36px}.hand .hcard.hcard--illustrated:not(.card-flying){grid-template-rows:32px var(--portrait-art-height,110px) minmax(0,1fr);margin-left:-8px}.hand .hcard.hcard--illustrated:first-child{margin-left:0}}
+
+/* 每日抽取并排放在右下角，移动端顺排到页尾，避免挡住手牌。 */
+.daily-extras { position:fixed; right:max(20px,env(safe-area-inset-right)); bottom:max(20px,env(safe-area-inset-bottom)); z-index:45; display:flex; align-items:center; gap:8px; }
+.daily-extras .fortune-launch { position:static; margin:0; }
+.daily-wife-launch { padding:13px 17px; border:1px solid #d89ab4; border-radius:30px; background:#fce6ef; color:#713a57; font-weight:700; box-shadow:0 5px 20px #713a5722; }
+.daily-wife { width:min(700px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); padding:0; border:1px solid #c8dbea; border-radius:18px; background:#f8fbff; color:#214052; overflow:auto; }
+.daily-wife::backdrop { background:#102337aa; }
+.daily-wife__paper { position:relative; padding:28px; text-align:center; }
+.daily-wife__close { position:absolute; right:8px; top:6px; font-size:26px; padding:2px 10px; }
+.daily-wife h2 { margin:12px 12px 16px; font-size:21px; line-height:1.5; overflow-wrap:anywhere; }
+.daily-wife__review { font-size:15px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 18px; }
+.daily-wife__image { display:block; width:auto; max-width:100%; max-height:64dvh; height:auto; margin:0 auto; object-fit:contain; border-radius:10px; }
+.daily-wife__image[hidden] { display:none; }
+.daily-wife__status { min-height:1em; margin:12px 0; color:#855d6e; }
+.daily-wife__source { font-size:12px; color:#617d93; }
+body[data-screen="arena"] .daily-extras { display:none; }
+@media (max-width:700px) {
+ .daily-extras { position:static; justify-content:flex-end; flex-wrap:wrap; margin:12px 12px max(12px,env(safe-area-inset-bottom)); }
+ .daily-extras .fortune-launch { margin:0; }
+ body:has(#overlay:not(.hidden)) .daily-extras { visibility:hidden; }
+ .daily-wife__paper { padding:24px 14px 16px; }
+ .daily-wife h2 { font-size:18px; }
+}

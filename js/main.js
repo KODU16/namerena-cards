@@ -15,6 +15,7 @@ import { HEROES } from './heroes.js';
 import {ArenaView} from './arena.js';
 import {CoopView} from './coop.js';
 import { installFortune } from './fortune.js';
+import { installDailyWife } from './daily-wife.js';
 import {isTacticEnabled,shownSkillLevel} from './rare-skills.js';
 
 const LOG = [];
@@ -1235,8 +1236,8 @@ async function boot() {
 }
 
 document.addEventListener('keydown', (e) => {
-  // 抽签模态窗口打开时，数字键和 Escape 不操作其下方的战斗或商店。
-  if (document.getElementById('fortune-dialog')?.open) return;
+  // 每日抽取模态窗口打开时，数字键和 Escape 不操作下方的战斗或商店。
+if (document.getElementById('fortune-dialog')?.open || document.getElementById('daily-wife-dialog')?.open) return;
   if (e.key === 'Escape') return closeSheet();
   if (current !== 'battle' || !duelView?.interactive) return;
   const n = Number(e.key);
@@ -1249,5 +1250,5 @@ document.addEventListener('keydown', (e) => {
 
 window.__nc = { state, get duel() { return duelView?.duel; }, get view() { return duelView; }, G, engineWasm, buildLine, applyTactics, drawHand: (s, r, n, e) => import('./duel.js').then((m) => m.drawHand(s, r, n, e)) };
 
-if (!TOY) installFortune();
+if (!TOY) { installFortune(); installDailyWife(); }
 boot();

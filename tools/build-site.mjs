@@ -54,8 +54,9 @@ const bundled = await build({
   define: { __CARDS_TOY__: JSON.stringify(toy) },
   plugins: [{ name: 'external-wasm-glue', setup(builder) {
     // Toy 不包含抽签实现、联机表单或主站工坊登录请求。
-    if (toy) builder.onLoad({filter:/js[\\/](fortune|arena|coop|workshop)\.js$/}, ({path}) => ({
+    if (toy) builder.onLoad({filter:/js[\\/](fortune|daily-wife|arena|coop|workshop)\.js$/}, ({path}) => ({
       contents: path.endsWith('fortune.js') ? 'export function installFortune() {}'
+        : path.endsWith('daily-wife.js') ? 'export function installDailyWife() {}'
         : path.endsWith('arena.js') ? 'export class ArenaView {}'
         : path.endsWith('coop.js') ? 'export class CoopView {}'
         : 'export async function workshopAccount(){return {allowed:false,teams:[]}};export function workshopNameValid(){return false}',
@@ -104,6 +105,18 @@ if (!toy) {
   const fortunePath = 'data/fortunes-' + hash(fortunes) + '.json';
   await emit(fortunePath, fortunes);
   appSource = appSource.replaceAll('data/fortunes.json', fortunePath);
+  // 名单和图片均随Cards发布，按需加载；JSON中的图片路径同样带内容指纹。
+  const daily = JSON.parse((await read('data/daily-wife.json')).toString());
+  for (const entry of daily.entries) {
+    const art = await read(entry.image);
+    const target = entry.image.replace('.webp', '-' + hash(art) + '.webp');
+    await emit(target, art);
+    entry.image = target;
+  }
+  const dailyBytes = Buffer.from(JSON.stringify(daily));
+  const dailyPath = 'data/daily-wife-' + hash(dailyBytes) + '.json';
+  await emit(dailyPath, dailyBytes);
+  appSource = appSource.replaceAll('data/daily-wife.json', dailyPath);
 }
 const app = Buffer.from(appSource.replace(/assets\/grade-([123])\.png/g, (_, n) => gradePaths[n])
   .replaceAll('assets/icons-32.png', 'assets/' + iconSpriteName));
